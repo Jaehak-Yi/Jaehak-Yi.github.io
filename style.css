@@ -353,6 +353,33 @@ a:hover {
     font-size: 0.9rem;
 }
 
+.entry-overview {
+    margin-top: 0.5rem;
+}
+
+.entry-overview summary {
+    width: fit-content;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.35rem;
+    color: var(--accent);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.entry-overview summary:hover,
+.entry-overview[open] > summary {
+    background: var(--background-alt);
+    border-color: var(--accent);
+}
+
+.entry-overview p {
+    max-width: 65ch;
+    margin: 0.65rem 0 0;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--border);
+}
+
 
 /* =========================================================
    Teaching
@@ -429,10 +456,33 @@ a:hover {
     font-weight: 600;
 }
 
-.simple-list span {
+.simple-list > li > span {
     color: var(--text-light);
     text-align: right;
     font-size: 0.95rem;
+}
+
+.talk-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.65rem;
+}
+
+.talk-type {
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--background-alt);
+    color: var(--text-light);
+    font-size: 0.85rem;
+}
+
+.simple-list > li:has(> .entry-overview) {
+    row-gap: 0.25rem;
+}
+
+.simple-list .entry-overview {
+    grid-column: 1 / -1;
 }
 
 
@@ -510,7 +560,7 @@ a:hover {
         gap: 0.15rem;
     }
 
-    .simple-list span {
+    .simple-list > li > span {
         text-align: left;
     }
 
@@ -565,7 +615,8 @@ a:hover {
    Accessibility
    ========================================================= */
 
-a:focus-visible {
+a:focus-visible,
+.entry-overview summary:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
 }
