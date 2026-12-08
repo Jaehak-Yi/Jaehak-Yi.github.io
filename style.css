@@ -462,6 +462,17 @@ a:hover {
     font-size: 0.95rem;
 }
 
+.services-list strong {
+    word-break: keep-all;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Give 2nd and 3rd equal space so both titles wrap at the same words. */
+.service-ordinal {
+    display: inline-block;
+    inline-size: 1.8em;
+}
+
 .talk-heading {
     display: flex;
     flex-wrap: wrap;
@@ -513,6 +524,19 @@ a:hover {
 /* =========================================================
    Responsive Design
    ========================================================= */
+
+@media (width > 700px) {
+    .services-list {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max-content;
+        column-gap: 1.5rem;
+    }
+
+    .services-list > li {
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+    }
+}
 
 @media (max-width: 700px) {
 
