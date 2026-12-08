@@ -36,6 +36,11 @@ function showSection(id) {
 
 sectionLinks.forEach(link => {
     link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+            return;
+        }
+
         const id = link.getAttribute('href').slice(1);
         if (!sectionIds.has(id)) return;
 
@@ -46,6 +51,8 @@ sectionLinks.forEach(link => {
         }
 
         showSection(id);
+        const heading = document.getElementById(id).querySelector('h1, h2');
+        heading?.focus({ preventScroll: true });
     });
 });
 
